@@ -2,6 +2,7 @@
       "name": "智慧园区服务平台原型",
       "version": "0.1.0",
       "private": true,
+      "homepage": "http://zzhangxiao052.github.io/fengjie1",
       "dependencies": {
             "@radix-ui/react-accordion": "^1.2.3",
             "@radix-ui/react-alert-dialog": "^1.1.6",
@@ -52,10 +53,15 @@
       "devDependencies": {
             "@types/node": "^20.10.0",
             "@vitejs/plugin-react-swc": "^3.10.2",
+            "gh-pages": "^6.3.0",
             "vite": "6.3.5"
       },
       "scripts": {
             "dev": "vite",
-            "build": "vite build"
+            "build": "vite build",
+            "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+            "preview": "vite preview",
+            "predeploy": "npm run build && echo > build/.nojekyll",
+            "deploy": "gh-pages -d build --remove \"`!node_modules/**`\""
       }
 }
