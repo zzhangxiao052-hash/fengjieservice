@@ -1,32 +1,21 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
-import { Factory, Users, MapPin, TrendingUp, Play } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/ui/card';
+import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
-import { Input } from '../components/ui/input';
-import { Label } from '../components/ui/label';
-import { Textarea } from '../components/ui/textarea';
+import { MapPin, Users, Factory, TrendingUp } from 'lucide-react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 
 export function CapacityPage() {
+  const navigate = useNavigate();
+
   const factories = [
     {
       id: 1,
-      name: '智能制造工厂',
-      image: 'https://images.unsplash.com/photo-1680595848057-66631ee6fd1f?w=600',
-      employees: 200,
-      area: '5000㎡',
-      location: '奉节工业园区A区',
-      services: ['注塑成型', '组装加工', 'CNC加工'],
-      capacity: '月产能50万件',
-      rating: 4.8
-    },
-    {
-      id: 2,
-      name: '精密加工中心',
-      image: 'https://images.unsplash.com/photo-1680595848057-66631ee6fd1f?w=600',
+      name: '精密制造工厂',
+      image: '/api/placeholder/400/300',
       employees: 150,
       area: '3000㎡',
       location: '奉节工业园区B区',
@@ -88,9 +77,6 @@ export function CapacityPage() {
               </Select>
               <Button className="bg-blue-600 hover:bg-blue-700">搜索</Button>
             </div>
-            <Button className="bg-blue-600 hover:bg-blue-700">
-              发布产能信息
-            </Button>
           </CardContent>
         </Card>
 
@@ -139,7 +125,10 @@ export function CapacityPage() {
                       <Badge key={idx} variant="outline">{service}</Badge>
                     ))}
                   </div>
-                  <Button className="w-full bg-blue-600 hover:bg-blue-700">
+                  <Button 
+                    className="w-full bg-blue-600 hover:bg-blue-700"
+                    onClick={() => navigate(`/capacity/factory/${factory.id}`)}
+                  >
                     查看详情
                   </Button>
                 </CardContent>
@@ -160,8 +149,8 @@ export function CapacityPage() {
               <Card key={idx} className="shadow-md">
                 <CardContent className="pt-6">
                   <h4 className="mb-2">{enterprise.name}</h4>
-                  <p className="text-sm text-gray-600 mb-1">行业：{enterprise.industry}</p>
-                  <p className="text-sm text-gray-500">入驻时间：{enterprise.joinDate}</p>
+                  <p className="text-sm text-gray-600 mb-1">行业:{enterprise.industry}</p>
+                  <p className="text-sm text-gray-500">入驻时间:{enterprise.joinDate}</p>
                 </CardContent>
               </Card>
             ))}

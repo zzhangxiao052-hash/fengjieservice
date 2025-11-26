@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Package, ArrowUpDown, MessageSquare, Building2, Factory, Tag, User, Phone, FileText } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/ui/card';
@@ -14,6 +15,7 @@ import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 export function ProductPage() {
   const [sortBy, setSortBy] = useState('inquiry');
   const [selectedSupply, setSelectedSupply] = useState(null);
+  const navigate = useNavigate();
 
   const products = [
     {
@@ -117,9 +119,7 @@ export function ProductPage() {
                   <SelectItem value="time">按发布时间</SelectItem>
                 </SelectContent>
               </Select>
-              <Button className="bg-blue-600 hover:bg-blue-700">
-                发布产品
-              </Button>
+
             </div>
           </CardContent>
         </Card>
@@ -203,7 +203,10 @@ export function ProductPage() {
                       <p>{product.minOrder}</p>
                     </div>
                   </div>
-                  <Button className="w-full bg-blue-600 hover:bg-blue-700">
+                  <Button 
+                    className="w-full bg-blue-600 hover:bg-blue-700"
+                    onClick={() => navigate(`/product/${product.id}`)}
+                  >
                     立即询价
                   </Button>
                 </CardContent>
@@ -226,7 +229,7 @@ export function ProductPage() {
                 key={supply.id}
                 whileHover={{ y: -4, boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}
                 className="cursor-pointer"
-                onClick={() => handleViewDetails(supply)}
+                onClick={() => navigate(`/product/${supply.id}`)}
               >
                 <Card className="shadow-lg">
                   <CardHeader>

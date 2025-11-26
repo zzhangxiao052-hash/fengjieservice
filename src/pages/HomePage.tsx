@@ -363,7 +363,10 @@ export function HomePage() {
                       <Mail className="w-4 h-4" />
                       {project.email}
                     </div>
-                    <Button className="w-full mt-4 bg-blue-600 hover:bg-blue-700">
+                    <Button 
+                      className="w-full mt-4 bg-blue-600 hover:bg-blue-700"
+                      onClick={() => navigate(`/investment/${index + 1}`)}
+                    >
                       查看详情
                     </Button>
                   </CardContent>

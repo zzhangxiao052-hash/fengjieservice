@@ -88,9 +88,7 @@ export function ProcurementPage() {
                   <SelectItem value="time">按发布时间</SelectItem>
                 </SelectContent>
               </Select>
-              <Button className="bg-blue-600 hover:bg-blue-700">
-                发布采购需求
-              </Button>
+
             </div>
           </CardContent>
         </Card>

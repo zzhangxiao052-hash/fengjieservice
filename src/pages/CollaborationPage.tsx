@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Wrench, Filter, MessageSquare, TrendingUp } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/ui/card';
@@ -10,6 +11,7 @@ import { Label } from '../components/ui/label';
 import { Textarea } from '../components/ui/textarea';
 
 export function CollaborationPage() {
+  const navigate = useNavigate();
   const tasks = [
     {
       id: 1,
@@ -97,9 +99,7 @@ export function CollaborationPage() {
                 </SelectContent>
               </Select>
             </div>
-            <Button className="bg-blue-600 hover:bg-blue-700">
-              快速发布任务
-            </Button>
+
           </CardContent>
         </Card>
 
@@ -177,8 +177,16 @@ export function CollaborationPage() {
                     <div>{task.views} 浏览</div>
                   </div>
                   <div className="flex gap-2">
-                    <Button variant="outline">查看详情</Button>
-                    <Button className="bg-blue-600 hover:bg-blue-700">
+                    <Button 
+                      variant="outline"
+                      onClick={() => navigate(`/collaboration/task/${task.id}`)}
+                    >
+                      查看详情
+                    </Button>
+                    <Button 
+                      className="bg-blue-600 hover:bg-blue-700"
+                      onClick={() => navigate(`/collaboration/task/${task.id}`)}
+                    >
                       立即报价
                     </Button>
                   </div>
@@ -205,7 +213,11 @@ export function CollaborationPage() {
                     <Badge variant="secondary">{enterprise.rating} ⭐</Badge>
                   </div>
                   <p className="text-sm text-gray-600">完成项目：{enterprise.projects}</p>
-                  <Button variant="outline" className="w-full mt-4">
+                  <Button 
+                    variant="outline" 
+                    className="w-full mt-4"
+                    onClick={() => navigate(`/collaboration/enterprise/${idx + 1}`)}
+                  >
                     查看详情
                   </Button>
                 </CardContent>

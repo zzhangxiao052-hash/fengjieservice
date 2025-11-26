@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Building2, DollarSign, TrendingUp, Filter } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/ui/card';
@@ -9,6 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 
 export function FinancePage() {
+  const navigate = useNavigate();
   const [sortBy, setSortBy] = useState('default');
   const [filterType, setFilterType] = useState('all');
 
@@ -168,7 +170,11 @@ export function FinancePage() {
                         <Badge key={idx} variant="outline">{service}</Badge>
                       ))}
                     </div>
-                    <Button variant="outline" className="w-full">
+                    <Button 
+                      variant="outline" 
+                      className="w-full"
+                      onClick={() => navigate(`/finance/company/${company.id}`)}
+                    >
                       了解详情
                     </Button>
                   </CardContent>
@@ -201,6 +207,175 @@ export function FinancePage() {
               </motion.div>
             ))}
           </div>
+        </motion.div>
+
+        {/* Enterprise Demands */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35 }}
+          className="mb-12"
+        >
+          <h2 className="mb-6">企业需求</h2>
+          <Card className="shadow-lg">
+            <CardContent className="pt-6">
+              <div className="rounded-lg border">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>企业名称</TableHead>
+                      <TableHead>需求金额</TableHead>
+                      <TableHead>需求类型</TableHead>
+                      <TableHead>资金用途</TableHead>
+                      <TableHead>期望利率</TableHead>
+                      <TableHead>期望期限</TableHead>
+                      <TableHead>联系人</TableHead>
+                      <TableHead>联系电话</TableHead>
+                      <TableHead>详细描述</TableHead>
+                      <TableHead>附件</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <motion.tr whileHover={{ backgroundColor: '#F9FAFB' }}>
+                      <TableCell className="font-medium">重庆科技创新有限公司</TableCell>
+                      <TableCell className="text-blue-600">300万</TableCell>
+                      <TableCell>
+                        <Badge variant="outline">贷款</Badge>
+                      </TableCell>
+                      <TableCell>研发设备采购</TableCell>
+                      <TableCell>4.0%-4.5%</TableCell>
+                      <TableCell>3年</TableCell>
+                      <TableCell>张经理</TableCell>
+                      <TableCell>138****5678</TableCell>
+                      <TableCell className="max-w-xs">
+                        <p className="text-sm text-gray-600 line-clamp-2">
+                          公司计划引进新型研发设备，提升产品技术水平，需要资金支持
+                        </p>
+                      </TableCell>
+                      <TableCell>
+                        <Button 
+                          variant="link" 
+                          size="sm" 
+                          className="text-blue-600"
+                          onClick={() => navigate('/finance/demand/1')}
+                        >
+                          查看
+                        </Button>
+                      </TableCell>
+                    </motion.tr>
+                    <motion.tr whileHover={{ backgroundColor: '#F9FAFB' }}>
+                      <TableCell className="font-medium">奉节智能制造企业</TableCell>
+                      <TableCell className="text-blue-600">500万</TableCell>
+                      <TableCell>
+                        <Badge variant="outline">担保</Badge>
+                      </TableCell>
+                      <TableCell>扩大生产规模</TableCell>
+                      <TableCell>4.2%-4.8%</TableCell>
+                      <TableCell>5年</TableCell>
+                      <TableCell>李总</TableCell>
+                      <TableCell>139****1234</TableCell>
+                      <TableCell className="max-w-xs">
+                        <p className="text-sm text-gray-600 line-clamp-2">
+                          企业发展迅速，需要扩建厂房和增加生产线，寻求担保支持
+                        </p>
+                      </TableCell>
+                      <TableCell>
+                        <Button 
+                          variant="link" 
+                          size="sm" 
+                          className="text-blue-600"
+                          onClick={() => navigate('/finance/demand/2')}
+                        >
+                          查看
+                        </Button>
+                      </TableCell>
+                    </motion.tr>
+                    <motion.tr whileHover={{ backgroundColor: '#F9FAFB' }}>
+                      <TableCell className="font-medium">重庆新材料科技公司</TableCell>
+                      <TableCell className="text-blue-600">200万</TableCell>
+                      <TableCell>
+                        <Badge variant="outline">咨询</Badge>
+                      </TableCell>
+                      <TableCell>融资方案咨询</TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>王女士</TableCell>
+                      <TableCell>137****9876</TableCell>
+                      <TableCell className="max-w-xs">
+                        <p className="text-sm text-gray-600 line-clamp-2">
+                          公司处于快速发展期，希望获得专业的融资规划和财务咨询服务
+                        </p>
+                      </TableCell>
+                      <TableCell>
+                        <Button 
+                          variant="link" 
+                          size="sm" 
+                          className="text-blue-600"
+                          onClick={() => navigate('/finance/demand/3')}
+                        >
+                          查看
+                        </Button>
+                      </TableCell>
+                    </motion.tr>
+                    <motion.tr whileHover={{ backgroundColor: '#F9FAFB' }}>
+                      <TableCell className="font-medium">奉节绿色农业发展公司</TableCell>
+                      <TableCell className="text-blue-600">150万</TableCell>
+                      <TableCell>
+                        <Badge variant="outline">贷款</Badge>
+                      </TableCell>
+                      <TableCell>农业设施建设</TableCell>
+                      <TableCell>3.8%-4.2%</TableCell>
+                      <TableCell>2年</TableCell>
+                      <TableCell>刘总</TableCell>
+                      <TableCell>136****5432</TableCell>
+                      <TableCell className="max-w-xs">
+                        <p className="text-sm text-gray-600 line-clamp-2">
+                          建设现代化农业设施，发展绿色有机农业，需要低息贷款支持
+                        </p>
+                      </TableCell>
+                      <TableCell>
+                        <Button 
+                          variant="link" 
+                          size="sm" 
+                          className="text-blue-600"
+                          onClick={() => navigate('/finance/demand/4')}
+                        >
+                          查看
+                        </Button>
+                      </TableCell>
+                    </motion.tr>
+                    <motion.tr whileHover={{ backgroundColor: '#F9FAFB' }}>
+                      <TableCell className="font-medium">重庆电子商务有限公司</TableCell>
+                      <TableCell className="text-blue-600">400万</TableCell>
+                      <TableCell>
+                        <Badge variant="outline">贷款</Badge>
+                      </TableCell>
+                      <TableCell>平台升级改造</TableCell>
+                      <TableCell>4.3%-4.7%</TableCell>
+                      <TableCell>4年</TableCell>
+                      <TableCell>陈经理</TableCell>
+                      <TableCell>135****7890</TableCell>
+                      <TableCell className="max-w-xs">
+                        <p className="text-sm text-gray-600 line-clamp-2">
+                          电商平台需要技术升级和市场拓展，申请流动资金贷款
+                        </p>
+                      </TableCell>
+                      <TableCell>
+                        <Button 
+                          variant="link" 
+                          size="sm" 
+                          className="text-blue-600"
+                          onClick={() => navigate('/finance/demand/5')}
+                        >
+                          查看
+                        </Button>
+                      </TableCell>
+                    </motion.tr>
+                  </TableBody>
+                </Table>
+              </div>
+            </CardContent>
+          </Card>
         </motion.div>
 
         {/* Financial Products */}
@@ -277,7 +452,11 @@ export function FinancePage() {
                           <p className="text-sm text-gray-600 line-clamp-2">{product.requirement}</p>
                         </TableCell>
                         <TableCell>
-                          <Button variant="outline" size="sm">
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => navigate(`/finance/product/${product.id}`)}
+                          >
                             申请
                           </Button>
                         </TableCell>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Truck, Search, MapPin, Phone, Star } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/ui/card';
@@ -7,9 +8,11 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Textarea } from '../components/ui/textarea';
 import { Badge } from '../components/ui/badge';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 
 export function LogisticsPage() {
+  const navigate = useNavigate();
   const [trackingNumber, setTrackingNumber] = useState('');
   const [searchResults, setSearchResults] = useState<any[]>([]);
 
@@ -144,7 +147,10 @@ export function LogisticsPage() {
                       ))}
                     </div>
                     
-                    <Button className="w-full bg-blue-600 hover:bg-blue-700">
+                    <Button 
+                      className="w-full bg-blue-600 hover:bg-blue-700"
+                      onClick={() => navigate(`/logistics/company/${company.id}`)}
+                    >
                       联系咨询
                     </Button>
                   </CardContent>
@@ -152,6 +158,156 @@ export function LogisticsPage() {
               </motion.div>
             ))}
           </div>
+        </motion.div>
+
+        {/* Enterprise Demands */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25 }}
+          className="mb-12"
+        >
+          <h2 className="mb-6">企业需求</h2>
+          <Card className="shadow-lg">
+            <CardContent className="pt-6">
+              <div className="rounded-lg border overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>企业名称</TableHead>
+                      <TableHead>出发地</TableHead>
+                      <TableHead>目的地</TableHead>
+                      <TableHead>货物类型</TableHead>
+                      <TableHead>重量</TableHead>
+                      <TableHead>体积</TableHead>
+                      <TableHead>预计发货时间</TableHead>
+                      <TableHead>期望价格范围</TableHead>
+                      <TableHead>联系人</TableHead>
+                      <TableHead>联系电话</TableHead>
+                      <TableHead>操作</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <motion.tr whileHover={{ backgroundColor: '#F9FAFB' }}>
+                      <TableCell className="font-medium">重庆电子科技公司</TableCell>
+                      <TableCell>重庆市奉节县</TableCell>
+                      <TableCell>北京市朝阳区</TableCell>
+                      <TableCell>
+                        <Badge variant="outline">电子设备</Badge>
+                      </TableCell>
+                      <TableCell>5吨</TableCell>
+                      <TableCell>10立方米</TableCell>
+                      <TableCell>2024-11-28</TableCell>
+                      <TableCell>3000-3500元</TableCell>
+                      <TableCell>张经理</TableCell>
+                      <TableCell>138****5678</TableCell>
+                      <TableCell>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => navigate('/logistics/demand/1')}
+                        >
+                          查看
+                        </Button>
+                      </TableCell>
+                    </motion.tr>
+                    <motion.tr whileHover={{ backgroundColor: '#F9FAFB' }}>
+                      <TableCell className="font-medium">奉节农产品加工厂</TableCell>
+                      <TableCell>重庆市奉节县</TableCell>
+                      <TableCell>上海市浦东新区</TableCell>
+                      <TableCell>
+                        <Badge variant="outline">农产品</Badge>
+                      </TableCell>
+                      <TableCell>15吨</TableCell>
+                      <TableCell>30立方米</TableCell>
+                      <TableCell>2024-11-27</TableCell>
+                      <TableCell>5000-7000元</TableCell>
+                      <TableCell>李总</TableCell>
+                      <TableCell>139****1234</TableCell>
+                      <TableCell>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => navigate('/logistics/demand/2')}
+                        >
+                          查看
+                        </Button>
+                      </TableCell>
+                    </motion.tr>
+                    <motion.tr whileHover={{ backgroundColor: '#F9FAFB' }}>
+                      <TableCell className="font-medium">重庆建材有限公司</TableCell>
+                      <TableCell>重庆市奉节县</TableCell>
+                      <TableCell>广州市天河区</TableCell>
+                      <TableCell>
+                        <Badge variant="outline">建材</Badge>
+                      </TableCell>
+                      <TableCell>20吨</TableCell>
+                      <TableCell>40立方米</TableCell>
+                      <TableCell>2024-12-01</TableCell>
+                      <TableCell>6000-8000元</TableCell>
+                      <TableCell>王女士</TableCell>
+                      <TableCell>137****9876</TableCell>
+                      <TableCell>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => navigate('/logistics/demand/3')}
+                        >
+                          查看
+                        </Button>
+                      </TableCell>
+                    </motion.tr>
+                    <motion.tr whileHover={{ backgroundColor: '#F9FAFB' }}>
+                      <TableCell className="font-medium">奉节医药流通公司</TableCell>
+                      <TableCell>重庆市奉节县</TableCell>
+                      <TableCell>成都市武侯区</TableCell>
+                      <TableCell>
+                        <Badge variant="outline">医药</Badge>
+                      </TableCell>
+                      <TableCell>2吨</TableCell>
+                      <TableCell>5立方米</TableCell>
+                      <TableCell>2024-11-26</TableCell>
+                      <TableCell>2500-3000元</TableCell>
+                      <TableCell>刘总</TableCell>
+                      <TableCell>136****5432</TableCell>
+                      <TableCell>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => navigate('/logistics/demand/4')}
+                        >
+                          查看
+                        </Button>
+                      </TableCell>
+                    </motion.tr>
+                    <motion.tr whileHover={{ backgroundColor: '#F9FAFB' }}>
+                      <TableCell className="font-medium">重庆机械制造企业</TableCell>
+                      <TableCell>重庆市奉节县</TableCell>
+                      <TableCell>深圳市南山区</TableCell>
+                      <TableCell>
+                        <Badge variant="outline">机械设备</Badge>
+                      </TableCell>
+                      <TableCell>30吨</TableCell>
+                      <TableCell>50立方米</TableCell>
+                      <TableCell>2024-12-05</TableCell>
+                      <TableCell>10000-12000元</TableCell>
+                      <TableCell>陈经理</TableCell>
+                      <TableCell>135****7890</TableCell>
+                      <TableCell>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => navigate('/logistics/demand/5')}
+                        >
+                          查看
+                        </Button>
+                      </TableCell>
+                    </motion.tr>
+                  </TableBody>
+                </Table>
+              </div>
+            </CardContent>
+          </Card>
         </motion.div>
 
         {/* Logistics Service Publishing */}
